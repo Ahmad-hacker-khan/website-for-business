@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex Lab | Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #020617; color: white; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .glass-card { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); transition: 0.4s ease; display: flex; flex-direction: column; }
+        .glass-card:hover { border-color: rgba(59, 130, 246, 0.3); transform: translateY(-8px); }
+        .card-image { width: 100%; height: 200px; object-fit: cover; border-radius: 1rem; margin-top: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1); transition: 0.3s; background: #111; }
+        .visit-btn { margin-top: 1.5rem; text-align: center; padding: 0.75rem; border-radius: 1rem; font-size: 10px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; transition: 0.3s; }
+        .header-glass { background: rgba(2, 6, 23, 0.5); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    </style>
+</head>
+<body class="pt-40 pb-20 px-6">
+
+    <header class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center header-glass">
+        <div class="flex items-center space-x-4 cursor-pointer group" onclick="toggleFounderCard()">
+            <img src="logo.png" class="w-12 h-12 object-contain rounded-xl group-hover:rotate-[5deg] transition duration-500" alt="Logo">
+            <div class="flex flex-col text-left">
+                <span class="font-black tracking-tighter text-xl uppercase italic leading-none text-white">Vertex Lab</span>
+                <span class="text-[9px] tracking-[0.6em] text-blue-500 uppercase font-black mt-1">Dream. Build. Dominate.</span>
+            </div>
+        </div>
+        <div class="flex items-center space-x-12">
+            <nav class="hidden md:flex space-x-10 text-[10px] font-black tracking-[0.4em] uppercase text-gray-400">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="explore.html" class="hover:text-white transition">Explore</a>
+                <a href="gallery.html" class="text-white">Gallery</a>
+            </nav>
+            <a href="signin.html" class="px-6 py-2 bg-blue-600/10 border border-blue-500/50 rounded-full text-[10px] font-black tracking-[0.4em] uppercase text-blue-400 hover:bg-blue-600 hover:text-white hover:shadow-[0_0_20px_rgba(37,99,235,0.5)] transition-all duration-300">Sign In</a>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto">
+        <div class="mb-24 text-center">
+            <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-4 uppercase italic">The <span class="text-blue-500">Gallery.</span></h1>
+            <p class="text-gray-500 tracking-[0.4em] text-xs font-bold uppercase italic opacity-50">Visual Archive of Digital Architectures.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="glass-card p-8 rounded-[2rem] group">
+                <div class="text-2xl mb-4 group-hover:rotate-12 transition">🔹</div><h3 class="text-xl font-bold uppercase tracking-tighter">Glass Hub</h3>
+                <p class="text-[10px] text-gray-500 italic">Soft Blur. Blue Core.</p>
+                <img src="a.jpg" class="card-image"><a href="a.html" class="visit-btn bg-blue-900/30 text-blue-400 border border-blue-500/20 hover:bg-blue-600 hover:text-white">Visit Site</a>
+            </div>
+            <div class="glass-card p-8 rounded-[2rem] group">
+                <div class="text-2xl mb-4 group-hover:rotate-12 transition">🔸</div><h3 class="text-xl font-bold uppercase tracking-tighter">Dark Analysis</h3>
+                <p class="text-[10px] text-gray-500 italic">High heat. Deep Mode.</p>
+                <img src="b.jpg" class="card-image"><a href="b.html" class="visit-btn bg-orange-900/30 text-orange-400 border border-orange-500/20 hover:bg-orange-600 hover:text-white">Visit Site</a>
+            </div>
+            <div class="glass-card p-8 rounded-[2rem] group">
+                <div class="text-2xl mb-4 group-hover:rotate-12 transition">🔘</div><h3 class="text-xl font-bold uppercase tracking-tighter">Master Suite</h3>
+                <p class="text-[10px] text-gray-500 italic">Minimalist Gray. Clean.</p>
+                <img src="c.jpg" class="card-image"><a href="c.html" class="visit-btn bg-pink-900/30 text-pink-400 border border-pink-500/20 hover:bg-pink-600 hover:text-white">Visit Site</a>
+            </div>
+            <div class="glass-card p-8 rounded-[2rem] group">
+                <div class="text-2xl mb-4 group-hover:rotate-12 transition">⚪</div><h3 class="text-xl font-bold uppercase tracking-tighter">Light Mission</h3>
+                <p class="text-[10px] text-gray-500 italic">Pure White. High Clarity.</p>
+                <img src="d.jpg" class="card-image"><a href="d.html" class="visit-btn bg-white/5 text-gray-400 border border-white/10 hover:bg-white hover:text-black">Visit Site</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-32 pb-12 text-center flex flex-col items-center space-y-6">
+        <div class="flex justify-center items-center space-x-6 text-[10px] font-black tracking-[0.5em] uppercase italic">
+            <a href="index.html" class="text-gray-700 hover:text-white transition">Return to Base</a>
+            <span class="text-gray-900">/</span>
+            <a href="signin.html" class="text-gray-700 hover:text-blue-500 transition">Sign In</a>
+        </div>
+        <p class="text-[7px] text-gray-800 tracking-[1em] uppercase opacity-30">Vertex_Lab // System_Final</p>
+    </footer>
+
+    <div id="founderCard" class="fixed inset-0 z-50 hidden items-center justify-center px-4 bg-black/70 backdrop-blur-lg" onclick="toggleFounderCard()">
+        <div class="bg-white/5 border border-white/10 backdrop-blur-3xl p-12 rounded-[3.5rem] text-center max-w-sm w-full text-white" onclick="event.stopPropagation()">
+            <div class="w-24 h-24 bg-gradient-to-tr from-blue-600 to-indigo-900 rounded-full mx-auto mb-8 flex items-center justify-center text-4xl border border-white/10">👑</div>
+            <h2 class="text-4xl font-black tracking-tighter mb-2 uppercase italic leading-tight">Ahmad ALI Khan</h2>
+            <p class="text-blue-500 font-mono text-xs tracking-[0.3em] mb-10 font-bold uppercase">void-death1217</p>
+            <button onclick="toggleFounderCard()" class="text-[11px] font-black tracking-[0.5em] uppercase text-gray-500 hover:text-white transition">Close</button>
+        </div>
+    </div>
+    <script>function toggleFounderCard(){const c=document.getElementById('founderCard');c.style.display=(c.style.display==='flex')?'none':'flex';}</script>
+</body>
+</html>

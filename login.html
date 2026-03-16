@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex Lab | Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #1e1b4b, #020617);
+            height: 100vh;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        .login-glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .input-field {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+            color: white;
+        }
+        .input-field:focus {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.08);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="px-6">
+
+    <div class="login-glass p-10 rounded-[3.5rem] w-full max-w-md relative overflow-hidden">
+        
+        <!-- Branding -->
+        <div class="text-center mb-10">
+            <!-- Updated to use logo.png -->
+            <img src="logo.png" alt="Vertex Logo" class="w-20 h-20 mx-auto mb-6 object-contain">
+            
+            <h1 class="text-3xl font-black tracking-tighter uppercase italic leading-none">System <br><span class="text-blue-500">Login</span></h1>
+            <p id="statusMsg" class="text-[9px] tracking-[0.6em] text-gray-500 uppercase mt-4 font-bold">Verifying Connection...</p>
+        </div>
+
+        <!-- Login Form -->
+        
+            <!-- ID Input -->
+            <div class="mb-5">
+                <label class="text-[9px] font-black uppercase tracking-[0.3em] text-blue-500 block mb-2">Input User ID</label>
+                <input type="text" id="loginId" placeholder="Enter Registered ID" class="input-field w-full px-6 py-4 rounded-2xl text-sm" required>
+            </div>
+
+            <!-- Password Input -->
+            <div class="mb-8">
+                <label class="text-[9px] font-black uppercase tracking-[0.3em] text-blue-500 block mb-2">Security Key</label>
+                <input type="password" id="loginPass" placeholder="••••••••" class="input-field w-full px-6 py-4 rounded-2xl text-sm" required>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-5 rounded-2xl uppercase tracking-[0.2em] text-[10px] transition-all active:scale-95 shadow-xl shadow-blue-600/20">
+                Execute_Login
+            </button>
+        </form>
+
+        <div class="mt-8 text-center border-t border-white/5 pt-8">
+            <a href="index.html" class="text-[9px] font-black uppercase tracking-[0.4em] text-gray-600 hover:text-white transition">← Abort Connection</a>
+        </div>
+    </div>
+
+    <script>
+        // Default credentials if none exist in LocalStorage
+        if(!localStorage.getItem('vertex_user_id')) {
+            localStorage.setItem('vertex_user_id', 'admin');
+            localStorage.setItem('vertex_user_pass', '1234');
+        }
+
+        function verifyIdentity(e) {
+            e.preventDefault();
+            
+            const enteredId = document.getElementById('loginId').value;
+            const enteredPass = document.getElementById('loginPass').value;
+            
+            const savedId = localStorage.getItem('vertex_user_id');
+            const savedPass = localStorage.getItem('vertex_user_pass');
+            const statusMsg = document.getElementById('statusMsg');
+
+            if (enteredId === savedId && enteredPass === savedPass) {
+                statusMsg.innerText = "ACCESS GRANTED";
+                statusMsg.className = "text-[9px] tracking-[0.6em] text-green-500 uppercase mt-4 font-bold";
+                
+                setTimeout(() => {
+                    alert("WELCOME BACK: " + enteredId);
+                    window.location.href = "gallery.html";
+                }, 500);
+            } else {
+                statusMsg.innerText = "ACCESS DENIED: INVALID CREDENTIALS";
+                statusMsg.className = "text-[9px] tracking-[0.6em] text-red-500 uppercase mt-4 font-bold";
+                alert("ERROR: Identity or Password mismatch.");
+            }
+        }
+    </script>
+</body>
+</html>

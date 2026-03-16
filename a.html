@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Sample | Hub</title><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 2rem; width: 90%; height: 80vh; color: white; display: flex; }
+    </style>
+</head>
+<body class="p-4">
+    <div class="glass overflow-hidden shadow-2xl">
+        <aside class="w-64 bg-white/5 p-8 border-r border-white/10 hidden md:flex flex-col">
+            <h1 class="text-2xl font-black mb-10">HUB.SYS</h1>
+            <nav class="space-y-6">
+                <p class="font-bold border-l-2 border-white pl-4">Dashboard</p>
+                <p class="opacity-40 hover:opacity-100 cursor-pointer transition">Analytics</p>
+                <p class="opacity-40 hover:opacity-100 cursor-pointer transition">Deployments</p>
+            </nav>
+        </aside>
+        <main class="flex-grow p-10 overflow-y-auto">
+            <h2 class="text-4xl font-bold mb-8">System Control</h2>
+            
+            <div class="mb-10 bg-white/5 p-6 rounded-2xl border border-white/10">
+                <h3 class="text-xs uppercase tracking-widest opacity-50 mb-4">Add Live Task</h3>
+                <div class="flex space-x-2">
+                    <input id="taskInput" type="text" placeholder="Type a task..." class="bg-white/10 border border-white/10 rounded-xl px-4 py-2 flex-grow outline-none focus:border-white transition">
+                    <button onclick="addTask()" class="bg-white text-blue-600 px-6 py-2 rounded-xl font-bold hover:bg-blue-50 transition">Add</button>
+                </div>
+            </div>
+
+            <ul id="taskList" class="space-y-3">
+                <li class="bg-white/10 p-4 rounded-xl flex justify-between items-center border border-white/5">
+                    <span>Deploy server cluster</span><span class="text-[10px] bg-green-500/20 text-green-400 px-2 py-1 rounded">Active</span>
+                </li>
+            </ul>
+        </main>
+    </div>
+
+    <script>
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            if (input.value.trim() !== "") {
+                const li = document.createElement('li');
+                li.className = "bg-white/10 p-4 rounded-xl flex justify-between items-center border border-white/5 animate-pulse";
+                li.innerHTML = `<span>${input.value}</span><span class="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-1 rounded italic">New</span>`;
+                document.getElementById('taskList').prepend(li);
+                input.value = "";
+                setTimeout(() => li.classList.remove('animate-pulse'), 1000);
+            }
+        }
+    </script>
+</body>
+</html>

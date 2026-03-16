@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Sample | Mission</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #020617; color: white; font-family: 'Inter', sans-serif; overflow: hidden; }
+        .terminal { background: #000; border: 1px solid rgba(255,255,255,0.1); font-family: 'Courier New', monospace; height: 300px; overflow-y: auto; }
+        .cursor { display: inline-block; width: 8px; height: 15px; background: #3b82f6; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body class="flex h-screen">
+
+    <aside class="w-64 bg-white/5 p-10 border-r border-white/5">
+        <h2 class="text-blue-500 font-black text-2xl tracking-tighter mb-12 italic underline">MISSION.</h2>
+        <nav class="space-y-4 text-xs tracking-widest uppercase opacity-40">
+            <p class="text-white opacity-100">● Deployment</p>
+            <p>○ Network</p>
+            <p>○ Firewall</p>
+        </nav>
+    </aside>
+
+    <main class="flex-grow p-16 flex flex-col">
+        <header class="flex justify-between text-[10px] tracking-[0.5em] uppercase opacity-30 mb-12">
+            <span>Status: Ready for Launch</span>
+            <span>Uptime: 99.9%</span>
+        </header>
+
+        <div class="mb-12">
+            <h1 class="text-7xl font-black tracking-tighter mb-4">THE <span class="text-blue-500">TERMINAL.</span></h1>
+            <p class="text-gray-500 text-xl max-w-xl">Interact with the machine. Execute the code. Experience the power.</p>
+        </div>
+
+        <div class="terminal rounded-3xl p-8 text-sm text-blue-400 mb-8" id="terminalBox">
+            <div>> system_ready: true</div>
+            <div>> await_user_input...</div>
+            <div id="log"></div>
+            <span class="cursor"></span>
+        </div>
+
+        <button onclick="runDeploy()" id="deployBtn" class="bg-blue-600 text-white font-black px-12 py-5 rounded-2xl uppercase tracking-widest text-lg hover:bg-blue-500 transition-all active:scale-95 w-fit">
+            Execute Deployment
+        </button>
+    </main>
+
+    <script>
+        function runDeploy() {
+            const btn = document.getElementById('deployBtn');
+            const log = document.getElementById('log');
+            const box = document.getElementById('terminalBox');
+            
+            btn.disabled = true;
+            btn.innerText = "Processing...";
+            
+            const messages = [
+                "> initializing secure handshake...",
+                "> bypassing firewall protocols...",
+                "> establishing dark-matter link...",
+                "> encrypting data packets [AES-256]...",
+                "> DEPLOYMENT SUCCESSFUL.",
+                "> system live at: https://void.digital"
+            ];
+
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i < messages.length) {
+                    const div = document.createElement('div');
+                    div.innerText = messages[i];
+                    div.className = i === messages.length - 1 ? "text-green-400 font-bold" : "";
+                    log.appendChild(div);
+                    box.scrollTop = box.scrollHeight;
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    btn.innerText = "Task Complete";
+                    btn.className = "bg-green-600 text-white font-black px-12 py-5 rounded-2xl uppercase tracking-widest text-lg cursor-not-allowed";
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>
